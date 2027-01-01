@@ -59,7 +59,10 @@ python3 tests/test_flow.py
    ```
    重启服务器。
 
-2. **权限**：后台/RCON 需要 OP 才能执行 `player ... spawn`、`item replace`、`give` 等指令（RCON 默认就是 OP 权限）。
+2. **望海服务器注意事项**：
+   - 望海官网后端 ↔ mcdr2web 插件占用 `127.0.0.1:8765`，所以本程序后台控制口默认用 **8775**，别改回 8765。
+   - 望海官网统计在线人数时会把 **`bot_` 前缀的账号当假人**（不算真人）。主账号/副账号名字建议都带 `bot_` 前缀，例如 `bot_warehouse`、`bot_w1`、`bot_w2`。
+3. **权限**：后台/RCON 需要 OP 才能执行 `player ... spawn`、`item replace`、`give` 等指令（RCON 默认就是 OP 权限）。
    - 主账号 `WHBot`（`bot.main`）建议 `op` 一下（防刷怪保护区内无法交互、也方便排查）。
 
 3. **配置**：

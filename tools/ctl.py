@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """后台发指令：python tools/ctl.py status
    或：python tools/ctl.py scan
-   python tools/ctl.py --port 8765 "confirm all"
+   python tools/ctl.py --port 8775 "confirm all"
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import socket
 import sys
 
 
-def send(cmd: str, host: str = "127.0.0.1", port: int = 8765, timeout: float = 30.0) -> str:
+def send(cmd: str, host: str = "127.0.0.1", port: int = 8775, timeout: float = 30.0) -> str:
     with socket.create_connection((host, port), timeout=timeout) as s:
         s.settimeout(timeout)
         s.sendall((cmd.rstrip("\n") + "\n").encode("utf-8"))
@@ -26,7 +26,7 @@ def send(cmd: str, host: str = "127.0.0.1", port: int = 8765, timeout: float = 3
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=8775)
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     args = ap.parse_args()
     cmd = " ".join(args.cmd) if args.cmd else "status"

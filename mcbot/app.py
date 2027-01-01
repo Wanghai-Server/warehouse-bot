@@ -105,7 +105,7 @@ class App:
     # --- 控制端口 -------------------------------------------------------
     async def _start_control(self):
         host = self.cfg.get("control.host", "127.0.0.1")
-        port = int(self.cfg.get("control.port", 8765))
+        port = int(self.cfg.get("control.port", 8775))
 
         async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter):
             try:

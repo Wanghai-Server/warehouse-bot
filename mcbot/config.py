@@ -24,7 +24,7 @@ DEFAULTS: dict = {
     "scan": {"times": ["07:00", "09:30", "12:00"], "stock_mode": "main", "keep_distance": 2},
     "report": {"dir": "reports", "daily_keep_days": 31, "low_threshold": 64},
     "delivery": {"timeout_seconds": 60, "poll_seconds": 5, "fake_seconds": 5},
-    "control": {"host": "127.0.0.1", "port": 8765, "enabled": True},
+    "control": {"host": "127.0.0.1", "port": 8775, "enabled": True},
     "bootstrap": {"super_admin": "", "chief": ""},
     "limits": {"enabled": False},
     "region": [],

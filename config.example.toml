@@ -38,7 +38,7 @@ fake_seconds = 5                       # 副账号假人到场露面的秒数
 
 [control]
 host = "127.0.0.1"
-port = 8765
+port = 8775   # 避开望海官网后端 ↔ mcdr2web 的 WebSocket 8765 端口
 enabled = true                         # 后台控制端口（tools/ctl.py 用）
 
 [bootstrap]
