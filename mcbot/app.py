@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import sys
 import time
 
@@ -20,6 +21,7 @@ from .warehouse import Warehouse
 class App:
     def __init__(self, cfg_path: str | None = None, cfg: Config | None = None):
         self.cfg = cfg or Config.load(cfg_path or "config.toml")
+        self._apply_timezone()
         self.store = Store(self.cfg.abspath(self.cfg.get("db.path", "data/warehouse.db")))
         self.catalog = Catalog(self.store)
         self.catalog.seed()
@@ -33,6 +35,13 @@ class App:
         self.stop_event = asyncio.Event()
         self._tasks: list[asyncio.Task] = []
         self._server = None
+
+    def _apply_timezone(self):
+        """定时扫描 / 日报日期都按配置时区算（默认北京时间），不跟服务器系统时区走。"""
+        tz = (self.cfg.get("general.timezone") or "").strip()
+        if tz and hasattr(time, "tzset"):
+            os.environ["TZ"] = tz
+            time.tzset()
 
     # --- 输出 -----------------------------------------------------------
     def log(self, msg: str) -> None:

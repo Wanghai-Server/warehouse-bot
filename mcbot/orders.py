@@ -128,12 +128,13 @@ class OrderService:
             return await self.reply(player, "已取消。")
 
         # --- 新请求 ------------------------------------------------------
-        query = is_query(norm)
+        query = is_query(norm) or bool(nlu.QUERY_PREFIX.match(norm))
         qty, rest = extract_qty(norm, 64)
         phrase_src = rest
         if query:
             for w in nlu.QUERY_WORDS:
                 phrase_src = phrase_src.replace(w, "")
+            phrase_src = nlu.QUERY_PREFIX.sub("", phrase_src.strip())
         phrase = clean_phrase(phrase_src)
         if not phrase:
             return await self.reply(player, "要什么物品？直接说名字和数量，例如“铁锭 32”。")

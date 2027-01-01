@@ -60,6 +60,7 @@ python3 tests/test_flow.py
    重启服务器。
 
 2. **望海服务器注意事项**：
+   - 服务器系统时区是 UTC 也没关系，`[general] timezone = "Asia/Shanghai"` 会让 07:00/09:30/12:00 按北京时间触发、日报按北京日期切分。
    - 望海官网后端 ↔ mcdr2web 插件占用 `127.0.0.1:8765`，所以本程序后台控制口默认用 **8775**，别改回 8765。
    - 望海官网统计在线人数时会把 **`bot_` 前缀的账号当假人**（不算真人）。主账号/副账号名字建议都带 `bot_` 前缀，例如 `bot_warehouse`、`bot_w1`、`bot_w2`。
 3. **权限**：后台/RCON 需要 OP 才能执行 `player ... spawn`、`item replace`、`give` 等指令（RCON 默认就是 OP 权限）。

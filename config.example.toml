@@ -1,6 +1,9 @@
 # 仓库机器人配置：复制为 config.toml 再改
 # 路径都可以写相对路径（相对于程序所在目录）
 
+[general]
+timezone = "Asia/Shanghai"      # 定时扫描与日报按这个时区算（服务器系统是 UTC 也不怕）
+
 [db]
 path = "data/warehouse.db"
 

@@ -6,6 +6,7 @@ import tomllib
 from pathlib import Path
 
 DEFAULTS: dict = {
+    "general": {"timezone": "Asia/Shanghai"},
     "db": {"path": "data/warehouse.db"},
     "server": {
         "host": "127.0.0.1",
