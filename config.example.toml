@@ -1,0 +1,69 @@
+# 仓库机器人配置：复制为 config.toml 再改
+# 路径都可以写相对路径（相对于程序所在目录）
+
+[db]
+path = "data/warehouse.db"
+
+[server]
+host = "127.0.0.1"
+rcon_port = 25575
+rcon_password = "改成你的RCON密码"
+# 服务器日志，用来读游戏聊天；留空则只能靠 mc-agent 转发聊天
+log_path = "/path/to/minecraft/logs/latest.log"
+
+[bot]
+# 游戏聊天里 @ 的名字（可以写中文，也可以写英文）
+name = "仓库机器人"
+aliases = ["仓库bot"]
+# 主账号（长期在线，负责扫描、召唤假人）——目前只需要在游戏里登录它
+main = "WHBot"
+# 副账号（被召唤去送货的假人，最多同时 max_subs 个）
+subs = ["WHBot2", "WHBot3"]
+max_subs = 2
+
+[scan]
+times = ["07:00", "09:30", "12:00"]   # 每天扫描时间（服务器本地时间）
+stock_mode = "main"                    # main=每箱只算数量最多的那种；all=全都算库存
+keep_distance = 2                      # 扫描时离正在取货的玩家保持约几格
+
+[report]
+dir = "reports"
+daily_keep_days = 31                   # 日报保留天数，之后汇总成月报
+low_threshold = 64                     # 低于这个数在报告里标“偏少”
+
+[delivery]
+timeout_seconds = 60                   # 假人等待玩家拿取的时间
+poll_seconds = 5                       # 旧参数（保留兼容，已不用）
+fake_seconds = 5                       # 副账号假人到场露面的秒数
+
+[control]
+host = "127.0.0.1"
+port = 8765
+enabled = true                         # 后台控制端口（tools/ctl.py 用）
+
+[bootstrap]
+# 第一次启动时填写最高管理员的名字；留空则启动后在后台执行 admin add 名字 super
+super_admin = ""
+chief = ""
+
+[limits]
+enabled = false                        # 是否启用每人/每物品的每日限额
+
+[commands]
+# 游戏内命令模板，{name}=假人名 {player}=玩家名 {item}=物品id {count}=数量 {slot}=格子
+spawn = "player {name} spawn"
+teleport = "tp {name} {player}"
+give = "item replace entity {name} container.{slot} with {item} {count}"
+clear = "clear {name} {item} {count}"
+inspect = "data get entity {name} Inventory"
+kill = "kill {name}"
+give_player = "give {player} {item} {count}"
+
+# 仓库扫描范围（可以写多段 [[region]]）。
+# min/max 是两个角点坐标；pad_h=横向外扩格数，pad_v=上下外扩格数。
+[[region]]
+name = "主仓库"
+min = [100, 60, 100]
+max = [200, 70, 180]
+pad_h = 6
+pad_v = 2

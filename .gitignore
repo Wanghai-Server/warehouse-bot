@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pid
+*.log
+config.toml
+data/*.db
+data/*.db-*
+reports/daily/*
+reports/monthly/*
+reports/yearly/*
+node_modules/
+.DS_Store
